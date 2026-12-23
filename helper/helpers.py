@@ -14,19 +14,9 @@ def add_n_products_to_cart_and_retrieve_them(product_page, number_of_products_to
     return random_items_to_add
 
 
-def retrieve_names_from_products(products, item_name_locator):
-    product_names_list = []
-
-    for product in products:
-        product_name = product.locator(item_name_locator).inner_text()
-        product_names_list.append(product_name)
-
-    return product_names_list
-
-
 def add_product_to_cart_and_retrieve_its_info \
                 (product_page, products_amount, retrieve_its_info):
-    random_item = product_page.pick_random_item()
+    random_item = product_page.pick_random_n_products()
     item_info = None
 
     # Get the item info, only if retrieve_its_info = true

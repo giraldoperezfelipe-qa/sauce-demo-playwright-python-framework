@@ -51,5 +51,5 @@ class TestAuthenticationPage:
         authentication_page.logout()
 
         # THEN: The user must be in the login page again
-        expect(authentication_page.username_input).to_be_visible()
-        expect(authentication_page.password_input).to_be_visible()
+        expect(authentication_page.get_username_input_locator()).to_be_visible()
+        expect(authentication_page.get_password_input_locator()).to_be_visible()

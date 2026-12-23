@@ -3,7 +3,6 @@ import re
 import pytest
 from playwright.sync_api import expect
 
-from conftest import checkout_page
 from helper.helpers import add_product_to_cart_and_retrieve_its_info
 
 from util.constants import CheckoutMessages
@@ -20,16 +19,16 @@ class TestCheckoutPage:
         # AND: The user adds an element from the list to the cart
         item_name_in_product_list, item_description_in_product_list = \
             (add_product_to_cart_and_retrieve_its_info(product_page, "1", True))
-        product_page.cart_icon.click()
+        product_page.click_cart_icon()
 
         # WHEN: The user sends the checkout form
-        cart_page.checkout_button.click()
+        cart_page.click_checkout_button()
         checkout_page.fill_checkout_form(CheckoutFormInfo.FIRST_NAME, CheckoutFormInfo.LAST_NAME,
                                          CheckoutFormInfo.ZIP_CODE)
-        checkout_page.continue_button.click()
+        checkout_page.click_continue_button()
 
-        item_name_in_checkout = checkout_page.product_name.inner_text()
-        item_description_in_checkout = checkout_page.product_description.inner_text()
+        item_name_in_checkout = checkout_page.get_product_name_text()
+        item_description_in_checkout = checkout_page.get_product_description_text()
 
         assert item_name_in_product_list == item_name_in_checkout, \
             f"Item name inside the checkout is not the same one for the product in list"
@@ -37,14 +36,14 @@ class TestCheckoutPage:
         assert item_description_in_product_list == item_description_in_checkout, \
             f"Item description inside the checkout is not the same one for the product in list"
 
-        checkout_page.finish_button.click()
+        checkout_page.click_finish_button()
 
         # THEN: A confirmation view is displayed for the user
-        expect(checkout_page.checkout_check_icon).to_be_visible()
+        expect(checkout_page.get_checkout_check_icon_locator()).to_be_visible()
         expect(checkout_page.confirmation_text).to_be_visible()
-        expect(checkout_page.confirmation_title).to_be_visible()
+        expect(checkout_page.get_confirmation_title_locator()).to_be_visible()
 
-        assert checkout_page.confirmation_title.inner_text() == CheckoutMessages.CHECKOUT_TITLE, \
+        assert checkout_page.get_confirmation_title_text() == CheckoutMessages.CHECKOUT_TITLE, \
             f"Confirmation title is not correct, please check"
 
         assert checkout_page.confirmation_text.inner_text() == CheckoutMessages.CHECKOUT_TEXT, \
@@ -57,7 +56,8 @@ class TestCheckoutPage:
         ("name_and_lastname", CheckoutFormErrorMessages.ERROR_POSTAL_CODE_REQUIRED)
     ])
     def test_checkout_form_errors \
-                    (self, authentication_page, user_credentials, checkout_form_states, product_page, cart_page, checkout_page,
+                    (self, authentication_page, user_credentials, checkout_form_states, product_page, cart_page,
+                     checkout_page,
                      checkout_form_fill_out_type, expected_error):
         first_name, last_name, postal_code = checkout_form_states[checkout_form_fill_out_type]
 
@@ -67,12 +67,12 @@ class TestCheckoutPage:
 
         # AND: The user adds an element from the list to the cart
         add_product_to_cart_and_retrieve_its_info(product_page, "1", False)
-        product_page.cart_icon.click()
+        product_page.click_cart_icon()
 
         # WHEN: The user sends the checkout form
-        cart_page.checkout_button.click()
+        cart_page.click_checkout_button()
         checkout_page.fill_checkout_form(first_name, last_name, postal_code)
-        checkout_page.continue_button.click()
+        checkout_page.click_continue_button()
 
         # THEN: The user must see the proper error message indicating the missing checkout form fields
-        expect(checkout_page.error_message).to_have_text(re.compile(f"^{expected_error}$", re.IGNORECASE))
+        expect(checkout_page.get_error_message_locator()).to_have_text(re.compile(f"^{expected_error}$", re.IGNORECASE))
