@@ -7,7 +7,7 @@ class BasePage:
 
     @staticmethod
     def _extract_text_from_element(item_selector):
-        item_selector.inner_text().strip()
+        return item_selector.inner_text().strip()
 
     @staticmethod
     def _extract_text_from_elements(elements, item_selector):
@@ -19,3 +19,7 @@ class BasePage:
     @staticmethod
     def _click_an_element(element):
         element.click()
+
+    @staticmethod
+    def _wait_for_element_to_be_visible(locator):
+        locator.wait_for(state="visible")

@@ -39,14 +39,14 @@ class TestCheckoutPage:
         checkout_page.click_finish_button()
 
         # THEN: A confirmation view is displayed for the user
-        expect(checkout_page.get_checkout_check_icon_locator()).to_be_visible()
+        expect(checkout_page.checkout_check_icon).to_be_visible()
         expect(checkout_page.confirmation_text).to_be_visible()
-        expect(checkout_page.get_confirmation_title_locator()).to_be_visible()
+        expect(checkout_page.confirmation_title).to_be_visible()
 
         assert checkout_page.get_confirmation_title_text() == CheckoutMessages.CHECKOUT_TITLE, \
             f"Confirmation title is not correct, please check"
 
-        assert checkout_page.confirmation_text.inner_text() == CheckoutMessages.CHECKOUT_TEXT, \
+        assert checkout_page.get_confirmation_text() == CheckoutMessages.CHECKOUT_TEXT, \
             f"Confirmation title is not correct, please check"
 
     @pytest.mark.parametrize("checkout_form_fill_out_type, expected_error", [
@@ -75,4 +75,4 @@ class TestCheckoutPage:
         checkout_page.click_continue_button()
 
         # THEN: The user must see the proper error message indicating the missing checkout form fields
-        expect(checkout_page.get_error_message_locator()).to_have_text(re.compile(f"^{expected_error}$", re.IGNORECASE))
+        expect(checkout_page.error_message).to_have_text(re.compile(f"^{expected_error}$", re.IGNORECASE))

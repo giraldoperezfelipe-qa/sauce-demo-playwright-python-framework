@@ -30,7 +30,7 @@ class TestAuthenticationPage:
         authentication_page.login(user, password)
 
         # THEN: The user must see the proper error message from the failed login
-        expect(authentication_page.get_error_message()).to_have_text(re.compile(f"^{expected_error}$", re.IGNORECASE))
+        expect(authentication_page.get_error_message_locator()).to_have_text(re.compile(f"^{expected_error}$", re.IGNORECASE))
 
     def test_attempt_to_go_to_inventory_without_login_in(self, authentication_page):
         # GIVEN: The user is not logged in
@@ -38,7 +38,7 @@ class TestAuthenticationPage:
         authentication_page.navigate_to_product_page()
 
         # THEN: The user must see the proper error message indicating that the login failed
-        expect(authentication_page.get_error_message()).to_have_text(
+        expect(authentication_page.get_error_message_locator()).to_have_text(
             re.compile(f"^{AuthenticationErrorMessages.ERROR_ACCESSING_INVENTORY_NOT_LOGGED_IN}$", re.IGNORECASE))
 
     def test_logout(self, authentication_page, user_credentials):

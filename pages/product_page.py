@@ -2,7 +2,6 @@ import random
 
 from pages.base_page import BasePage
 from playwright.sync_api import Page
-from helper.helpers import wait_for_element_to_be_visible
 
 
 class ProductPage(BasePage):
@@ -18,27 +17,27 @@ class ProductPage(BasePage):
 
     def __init__(self, page: Page):
         super().__init__(page)
-        self.inventory_items = page.locator(self.Locators.INVENTORY_ITEMS)
-        self.item_name = page.locator(self.Locators.ITEM_NAME)
-        self.item_description = page.locator(self.Locators.ITEM_DESCRIPTION)
-        self.cart_icon = page.locator(self.Locators.CART_ICON)
-        self.add_to_cart_button = page.locator(self.Locators.ADD_TO_CART_BUTTON)
-        self.filter = page.locator(self.Locators.FILTER)
-        self.price_tag = page.locator(self.Locators.PRICE_TAG)
-        self.cart_items_counter = page.locator(self.Locators.CART_ITEMS_COUNTER)
+        self._inventory_items = page.locator(self.Locators.INVENTORY_ITEMS)
+        self._item_name = page.locator(self.Locators.ITEM_NAME)
+        self._item_description = page.locator(self.Locators.ITEM_DESCRIPTION)
+        self._cart_icon = page.locator(self.Locators.CART_ICON)
+        self._add_to_cart_button = page.locator(self.Locators.ADD_TO_CART_BUTTON)
+        self._filter = page.locator(self.Locators.FILTER)
+        self._price_tag = page.locator(self.Locators.PRICE_TAG)
+        self._cart_items_counter = page.locator(self.Locators.CART_ITEMS_COUNTER)
 
     def get_names_for_items_list(self, items):
-        return self._extract_text_from_elements(items, self.item_name)
+        return self._extract_text_from_elements(items, self._item_name)
 
     def click_cart_icon(self):
-        self._click_an_element(self.cart_icon)
+        self._click_an_element(self._cart_icon)
 
     def pick_random_n_products(self, number_of_products_to_add):
-        wait_for_element_to_be_visible(self.inventory_items.first)
-        all_items_in_list = self.inventory_items.all()
+        self._wait_for_element_to_be_visible(self._inventory_items.first)
+        all_items_in_list = self._inventory_items.all()
         number_of_products_in_list = len(all_items_in_list)
 
-        if number_of_products_to_add < 0:
+        if number_of_products_to_add <= 0:
             raise ValueError("Items to add to the cart can only be positive integers, please check")
         elif number_of_products_in_list < number_of_products_to_add:
             raise ValueError("You have requested to add more items to your cart than the currently amount available")
@@ -48,24 +47,24 @@ class ProductPage(BasePage):
 
     def add_items_to_cart(self, items_to_add):
         for item in items_to_add:
-            item.locator(self.add_to_cart_button).click()
+            item.locator(self._add_to_cart_button).click()
 
     def get_cart_counter(self):
-        wait_for_element_to_be_visible(self.inventory_items.first)
-        return self.cart_items_counter
+        self._wait_for_element_to_be_visible(self._inventory_items.first)
+        return self._cart_items_counter
 
     def get_item_name(self, item):
-        return item.locator(self.item_name).inner_text()
+        return self._extract_text_from_element(self._item_name)
 
     def get_item_description(self, item):
-        return item.locator(self.item_description).inner_text()
+        return self._extract_text_from_element(self._item_description)
 
     def get_items_price_list(self):
-        all_items_prices_list = self.price_tag.all_inner_texts()
+        all_items_prices_list = self._price_tag.all_inner_texts()
         return [float(price.replace('$', '')) for price in all_items_prices_list]
 
     def get_product_names_list(self):
-        return self.item_name.all_inner_texts()
+        return self._item_name.all_inner_texts()
 
     def select_filter_option(self, option):
-        self.filter.select_option(option)
+        self._filter.select_option(option)

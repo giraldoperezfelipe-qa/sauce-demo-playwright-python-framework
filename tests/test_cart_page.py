@@ -18,7 +18,7 @@ class TestCartPage:
         product_page.click_cart_icon()
 
         expect(cart_page.page).to_have_url("https://www.saucedemo.com/cart.html")
-        expect(cart_page.get_cart_item_locator()).to_have_count(products_to_add)
+        expect(cart_page.cart_item).to_have_count(products_to_add)
         item_names_in_cart = cart_page.get_cart_item_names()
 
         # THEN: The items in the cart must be the same items selected from the list
@@ -39,13 +39,13 @@ class TestCartPage:
         product_page.click_cart_icon()
 
         expect(cart_page.page).to_have_url("https://www.saucedemo.com/cart.html")
-        expect(cart_page.get_cart_item_locator()).to_have_count(products_to_add)
+        expect(cart_page.cart_item).to_have_count(products_to_add)
         item_names_in_cart = cart_page.get_cart_item_names()
 
         # WHEN: The user removes the element from the cart list
         cart_page.remove_items_by_name(item_names_in_cart)
 
         # THEN: The cart list is empty
-        expect(cart_page.get_cart_item_container_locator()).not_to_be_visible()
-        expect(cart_page.get_item_name_locator()).not_to_be_visible()
-        expect(cart_page.get_item_description_locator()).not_to_be_visible()
+        expect(cart_page.cart_item_container).not_to_be_visible()
+        expect(cart_page.item_name).not_to_be_visible()
+        expect(cart_page.item_description).not_to_be_visible()
