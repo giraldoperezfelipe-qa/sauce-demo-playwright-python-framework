@@ -12,6 +12,8 @@ class TestProductPage:
                                             product_page,
                                             log_in_with_valid_credentials):
         # GIVEN: The user is logged in the product page
+        log_in_with_valid_credentials()
+
         # WHEN: The user adds an item from the list to the cart
         # THEN: The shopping cart has 1 new product
         add_n_products_to_cart_and_retrieve_them(product_page, 1)
@@ -22,6 +24,8 @@ class TestProductPage:
                                              product_page,
                                              log_in_with_valid_credentials):
         # GIVEN: The user is logged in the product page
+        log_in_with_valid_credentials()
+
         # WHEN: The user adds two items from the list to the cart
         # THEN: The shopping cart has 1 new product
         add_n_products_to_cart_and_retrieve_them(product_page, 2)
@@ -33,11 +37,12 @@ class TestProductPage:
                                                  product_page,
                                                  log_in_with_valid_credentials):
         # GIVEN: The user is logged in the product page
+        log_in_with_valid_credentials()
+
         # AND: The user has added an item to the shopping cart
         self.test_adding_one_element_to_the_cart(authentication_page,
                                                  user_credentials,
-                                                 product_page,
-                                                 log_in_with_valid_credentials)
+                                                 product_page)
 
         # AND: The user logs out
         authentication_page.logout()
@@ -54,9 +59,12 @@ class TestProductPage:
                                                  product_page,
                                                  log_in_with_valid_credentials):
         # GIVEN: The user is logged in the product page
+        log_in_with_valid_credentials()
+
         # AND: The user has added an item to the shopping cart
-        self.test_adding_one_element_to_the_cart(authentication_page, user_credentials, product_page,
-                                                 log_in_with_valid_credentials)
+        self.test_adding_one_element_to_the_cart(authentication_page,
+                                                 user_credentials,
+                                                 product_page)
 
         # AND: The user logs out
         authentication_page.logout()
@@ -76,6 +84,8 @@ class TestProductPage:
                                    product_page,
                                    log_in_with_valid_credentials):
         # GIVEN: The user is logged in the product page
+        log_in_with_valid_credentials()
+
         # WHEN: The user sorts the products by name from A to Z
         product_page.select_filter_option(ProductFilterOptions.NAME_A_TO_Z)
 
@@ -89,6 +99,8 @@ class TestProductPage:
                                    product_page,
                                    log_in_with_valid_credentials):
         # GIVEN: The user is logged in the product page
+        log_in_with_valid_credentials()
+
         # WHEN: The user sorts the products by name from Z to A
         product_page.select_filter_option(ProductFilterOptions.NAME_Z_TO_A)
 
@@ -103,6 +115,8 @@ class TestProductPage:
                                               product_page,
                                               log_in_with_valid_credentials):
         # GIVEN: The user is logged in the product page
+        log_in_with_valid_credentials()
+
         # WHEN: The user sorts the products by price from low to high
         product_page.select_filter_option(ProductFilterOptions.PRICE_LOW_TO_HIGH)
 
@@ -122,6 +136,8 @@ class TestProductPage:
                                               product_page,
                                               log_in_with_valid_credentials):
         # GIVEN: The user is logged in the product page
+        log_in_with_valid_credentials()
+
         # WHEN: The user sorts the products by price from high to low
         product_page.select_filter_option(ProductFilterOptions.PRICE_HIGH_TO_LOW)
 

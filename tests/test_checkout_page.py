@@ -17,6 +17,8 @@ class TestCheckoutPage:
                                 checkout_page,
                                 log_in_with_valid_credentials):
         # GIVEN: The user is logged in the product page
+        log_in_with_valid_credentials()
+
         # AND: The user adds an element from the list to the cart
         add_n_products_to_cart_and_retrieve_them(product_page, 2)
 
@@ -76,6 +78,8 @@ class TestCheckoutPage:
         first_name, last_name, postal_code = checkout_form_states[checkout_form_fill_out_type]
 
         # GIVEN: The user is logged in the product page
+        log_in_with_valid_credentials()
+
         # AND: The user adds an element from the list to the cart
         add_product_to_cart_and_retrieve_its_info(product_page,
                                                   "1",

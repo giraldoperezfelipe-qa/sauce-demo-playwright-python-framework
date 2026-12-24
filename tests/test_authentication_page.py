@@ -12,6 +12,8 @@ class TestAuthenticationPage:
                                                   user_credentials,
                                                   log_in_with_valid_credentials):
         # GIVEN: The user is on the login page
+        log_in_with_valid_credentials()
+
         # WHEN: The user enters valid credentials
         # THEN: The user must see the products dashboard
         Assertions.expect_item_to_have_text(authentication_page.title,
@@ -67,6 +69,8 @@ class TestAuthenticationPage:
                     user_credentials,
                     log_in_with_valid_credentials):
         # GIVEN: The user is logged in the product page
+        log_in_with_valid_credentials()
+
         # WHEN: The user logs out
         authentication_page.logout()
 

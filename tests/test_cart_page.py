@@ -22,6 +22,8 @@ class TestCartPage:
         products_to_add = 2
 
         # GIVEN: The user is logged in the product page
+        log_in_with_valid_credentials()
+
         # WHEN: The user adds some elements from the list to the cart
         product_list = add_n_products_to_cart_and_retrieve_them(product_page, products_to_add)
         item_names_added_to_cart = extract_text_from_elements(product_list, product_page.item_name)
@@ -44,6 +46,8 @@ class TestCartPage:
         products_to_add = 2
 
         # GIVEN: The user is logged in the product page
+        log_in_with_valid_credentials()
+
         # AND: The user adds some elements from the list to the cart
         add_n_products_to_cart_and_retrieve_them(product_page, 2)
 
