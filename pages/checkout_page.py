@@ -46,23 +46,20 @@ class CheckoutPage(BasePage):
     def error_message(self):
         return self._error_message
 
-    def get_product_name_text(self):
-        return self._extract_text_from_element(self._product_name)
+    @property
+    def product_name(self):
+        return self._product_name
 
-    def get_confirmation_title_text(self):
-        return self._extract_text_from_element(self._confirmation_title)
+    @property
+    def product_description(self):
+        return self._product_description
 
-    def get_confirmation_text(self):
-        return self._extract_text_from_element(self._confirmation_text)
+    @property
+    def finish_button(self):
+        return self._finish_button
 
     def click_continue_button(self):
-        self._click_an_element(self._continue_button)
-
-    def click_finish_button(self):
-        self._click_an_element(self._finish_button)
-
-    def get_product_description_text(self):
-        return self._extract_text_from_element(self._product_description)
+        self.click_an_element(self._continue_button)
 
     def fill_checkout_form(self, first_name, last_name, postal_code):
         self._first_name_input.fill(first_name)

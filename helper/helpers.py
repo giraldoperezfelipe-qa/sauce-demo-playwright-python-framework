@@ -10,6 +10,13 @@ def add_n_products_to_cart_and_retrieve_them(product_page, number_of_products_to
     return random_items_to_add
 
 
+def extract_text_from_elements(elements, item_selector):
+    return [
+        element.locator(item_selector).inner_text().strip()
+        for element in elements
+    ]
+
+
 def add_product_to_cart_and_retrieve_its_info \
                 (product_page, products_amount, retrieve_its_info):
     random_item = product_page.pick_random_n_products()
@@ -17,7 +24,7 @@ def add_product_to_cart_and_retrieve_its_info \
 
     # Get the item info, only if retrieve_its_info = true
     if retrieve_its_info:
-        item_info = (product_page.get_item_name(random_item), product_page.get_item_description(random_item))
+        item_info = (product_page.extract_item_name(random_item), product_page.extract_item_description(random_item))
 
     product_page.add_to_cart_an_item(random_item)
     expect(product_page.get_cart_counter()).to_have_text(products_amount)

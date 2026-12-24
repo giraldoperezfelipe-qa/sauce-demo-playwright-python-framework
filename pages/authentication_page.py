@@ -4,6 +4,7 @@ from playwright.sync_api import Page
 
 class AuthenticationPage(BasePage):
     class Locators:
+        TITLE = ".title"
         USERNAME_PLACEHOLDER = "#user-name"
         PASSWORD_PLACEHOLDER = "#password"
         LOGIN_BUTTON = "#login-button"
@@ -13,6 +14,7 @@ class AuthenticationPage(BasePage):
 
     def __init__(self, page: Page):
         super().__init__(page)
+        self._title = page.locator(self.Locators.TITLE)
         self._username_input = page.locator(self.Locators.USERNAME_PLACEHOLDER)
         self._password_input = page.locator(self.Locators.PASSWORD_PLACEHOLDER)
         self._login_button = page.locator(self.Locators.LOGIN_BUTTON)
@@ -26,13 +28,20 @@ class AuthenticationPage(BasePage):
     def navigate_to_product_page(self):
         self.page.goto("https://www.saucedemo.com/inventory.html")
 
-    def get_error_message_locator(self):
+    @property
+    def title(self):
+        return self._title
+
+    @property
+    def error_message(self):
         return self._error_message
 
-    def get_username_input_locator(self):
+    @property
+    def username_input(self):
         return self._username_input
 
-    def get_password_input_locator(self):
+    @property
+    def password_input(self):
         return self._username_input
 
     def login(self, username, password):

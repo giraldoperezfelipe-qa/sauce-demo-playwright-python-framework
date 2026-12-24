@@ -1,46 +1,56 @@
 from helper.helpers import *
+from util.constants import *
 
 
 class TestCartPage:
-    def test_added_items_have_the_same_name_in_cart(self, authentication_page, user_credentials, product_page,
-                                                    cart_page):
+    @staticmethod
+    def _check_current_car_and_retrieve_item_names(product_page,
+                                                   cart_page,
+                                                   products_to_add):
+        product_page.click_cart_icon()
+
+        expect(cart_page.page).to_have_url(Urls.CART_URL)
+        expect(cart_page.cart_item).to_have_count(products_to_add)
+        return cart_page.get_cart_item_names()
+
+    def test_added_items_have_the_same_name_in_cart(self,
+                                                    authentication_page,
+                                                    user_credentials,
+                                                    product_page,
+                                                    cart_page,
+                                                    log_in_with_valid_credentials):
         products_to_add = 2
 
         # GIVEN: The user is logged in the product page
-        user, password = user_credentials["valid"]
-        authentication_page.login(user, password)
-
         # WHEN: The user adds some elements from the list to the cart
         product_list = add_n_products_to_cart_and_retrieve_them(product_page, products_to_add)
-        item_names_added_to_cart = product_page.get_names_for_items_list(product_list)
+        item_names_added_to_cart = extract_text_from_elements(product_list, product_page.item_name)
 
         # AND: The user checks the current cart
-        product_page.click_cart_icon()
-
-        expect(cart_page.page).to_have_url("https://www.saucedemo.com/cart.html")
-        expect(cart_page.cart_item).to_have_count(products_to_add)
-        item_names_in_cart = cart_page.get_cart_item_names()
+        item_names_in_cart = self._check_current_car_and_retrieve_item_names(product_page,
+                                                                             cart_page,
+                                                                             products_to_add)
 
         # THEN: The items in the cart must be the same items selected from the list
         assert sorted(item_names_added_to_cart) == sorted(item_names_in_cart), \
-            f"Items inside the cart aren't the same ones added from product list, please check"
+            AssertionErrors.CartPage.ITEMS_IN_CART_ARE_NOT_THE_SAME_IN_PRODUCT_LIST
 
-    def test_remove_items_from_cart(self, authentication_page, user_credentials, product_page, cart_page):
+    def test_remove_items_from_cart(self,
+                                    authentication_page,
+                                    user_credentials,
+                                    product_page,
+                                    cart_page,
+                                    log_in_with_valid_credentials):
         products_to_add = 2
 
         # GIVEN: The user is logged in the product page
-        user, password = user_credentials["valid"]
-        authentication_page.login(user, password)
-
         # AND: The user adds some elements from the list to the cart
         add_n_products_to_cart_and_retrieve_them(product_page, 2)
 
         # AND: The user checks the current cart
-        product_page.click_cart_icon()
-
-        expect(cart_page.page).to_have_url("https://www.saucedemo.com/cart.html")
-        expect(cart_page.cart_item).to_have_count(products_to_add)
-        item_names_in_cart = cart_page.get_cart_item_names()
+        item_names_in_cart = self._check_current_car_and_retrieve_item_names(product_page,
+                                                                             cart_page,
+                                                                             products_to_add)
 
         # WHEN: The user removes the element from the cart list
         cart_page.remove_items_by_name(item_names_in_cart)

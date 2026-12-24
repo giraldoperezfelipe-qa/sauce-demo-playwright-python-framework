@@ -6,46 +6,57 @@ from helper.helpers import add_product_to_cart_and_retrieve_its_info
 
 
 class TestProductPage:
-    def test_adding_one_element_to_the_cart(self, authentication_page, user_credentials, product_page):
-        user, password = user_credentials["valid"]
-
+    def test_adding_one_element_to_the_cart(self,
+                                            authentication_page,
+                                            user_credentials,
+                                            product_page,
+                                            log_in_with_valid_credentials):
         # GIVEN: The user is logged in the product page
-        authentication_page.login(user, password)
-
         # WHEN: The user adds an item from the list to the cart
         # THEN: The shopping cart has 1 new product
         add_n_products_to_cart_and_retrieve_them(product_page, 1)
 
-    def test_adding_two_elements_to_the_cart(self, authentication_page, user_credentials, product_page):
-        user, password = user_credentials["valid"]
-
+    def test_adding_two_elements_to_the_cart(self,
+                                             authentication_page,
+                                             user_credentials,
+                                             product_page,
+                                             log_in_with_valid_credentials):
         # GIVEN: The user is logged in the product page
-        authentication_page.login(user, password)
-
         # WHEN: The user adds two items from the list to the cart
         # THEN: The shopping cart has 1 new product
         add_n_products_to_cart_and_retrieve_them(product_page, 2)
         add_product_to_cart_and_retrieve_its_info(product_page, "1", False)
 
-    def test_item_still_in_the_cart_after_logout(self, authentication_page, user_credentials, product_page):
+    def test_item_still_in_the_cart_after_logout(self,
+                                                 authentication_page,
+                                                 user_credentials,
+                                                 product_page,
+                                                 log_in_with_valid_credentials):
         # GIVEN: The user is logged in the product page
         # AND: The user has added an item to the shopping cart
-        self.test_adding_one_element_to_the_cart(authentication_page, user_credentials, product_page)
+        self.test_adding_one_element_to_the_cart(authentication_page,
+                                                 user_credentials,
+                                                 product_page,
+                                                 log_in_with_valid_credentials)
 
         # AND: The user logs out
         authentication_page.logout()
 
         # WHEN: THe user logs again in his account
-        user, password = user_credentials["valid"]
-        authentication_page.login(user, password)
+        log_in_with_valid_credentials()
 
         # THEN: The shopping cart still has 1 product added
         expect(product_page.get_cart_counter()).to_have_text("1")
 
-    def test_item_must_not_be_in_other_user_cart(self, authentication_page, user_credentials, product_page):
+    def test_item_must_not_be_in_other_user_cart(self,
+                                                 authentication_page,
+                                                 user_credentials,
+                                                 product_page,
+                                                 log_in_with_valid_credentials):
         # GIVEN: The user is logged in the product page
         # AND: The user has added an item to the shopping cart
-        self.test_adding_one_element_to_the_cart(authentication_page, user_credentials, product_page)
+        self.test_adding_one_element_to_the_cart(authentication_page, user_credentials, product_page,
+                                                 log_in_with_valid_credentials)
 
         # AND: The user logs out
         authentication_page.logout()
@@ -59,12 +70,12 @@ class TestProductPage:
             "The cart should be empty, this account never added any product to the cart"
         ).not_to_be_visible()
 
-    def test_a_to_z_product_filter(self, authentication_page, user_credentials, product_page):
-        user, password = user_credentials["valid"]
-
+    def test_a_to_z_product_filter(self,
+                                   authentication_page,
+                                   user_credentials,
+                                   product_page,
+                                   log_in_with_valid_credentials):
         # GIVEN: The user is logged in the product page
-        authentication_page.login(user, password)
-
         # WHEN: The user sorts the products by name from A to Z
         product_page.select_filter_option(ProductFilterOptions.NAME_A_TO_Z)
 
@@ -72,12 +83,12 @@ class TestProductPage:
         product_names_list = product_page.get_product_names_list()
         assert product_names_list == sorted(product_names_list), f"List is not sorted A to Z: {product_names_list}"
 
-    def test_z_to_a_product_filter(self, authentication_page, user_credentials, product_page):
-        user, password = user_credentials["valid"]
-
+    def test_z_to_a_product_filter(self,
+                                   authentication_page,
+                                   user_credentials,
+                                   product_page,
+                                   log_in_with_valid_credentials):
         # GIVEN: The user is logged in the product page
-        authentication_page.login(user, password)
-
         # WHEN: The user sorts the products by name from Z to A
         product_page.select_filter_option(ProductFilterOptions.NAME_Z_TO_A)
 
@@ -86,12 +97,12 @@ class TestProductPage:
         assert product_names_list == sorted(product_names_list,
                                             reverse=True), f"List is not sorted Z to A: {product_names_list}"
 
-    def test_low_to_high_price_product_filter(self, authentication_page, user_credentials, product_page):
-        user, password = user_credentials["valid"]
-
+    def test_low_to_high_price_product_filter(self,
+                                              authentication_page,
+                                              user_credentials,
+                                              product_page,
+                                              log_in_with_valid_credentials):
         # GIVEN: The user is logged in the product page
-        authentication_page.login(user, password)
-
         # WHEN: The user sorts the products by price from low to high
         product_page.select_filter_option(ProductFilterOptions.PRICE_LOW_TO_HIGH)
 
@@ -105,12 +116,12 @@ class TestProductPage:
             # Assert that current price is less than, or equal, to the next price in the list
             assert current_price <= next_price, f"Sort filter failed! {current_price} is greater than {next_price}"
 
-    def test_high_to_low_price_product_filter(self, authentication_page, user_credentials, product_page):
-        user, password = user_credentials["valid"]
-
+    def test_high_to_low_price_product_filter(self,
+                                              authentication_page,
+                                              user_credentials,
+                                              product_page,
+                                              log_in_with_valid_credentials):
         # GIVEN: The user is logged in the product page
-        authentication_page.login(user, password)
-
         # WHEN: The user sorts the products by price from high to low
         product_page.select_filter_option(ProductFilterOptions.PRICE_HIGH_TO_LOW)
 

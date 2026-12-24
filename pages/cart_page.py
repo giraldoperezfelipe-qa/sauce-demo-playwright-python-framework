@@ -39,7 +39,7 @@ class CartPage(BasePage):
         return self._cart_item_container
 
     def click_checkout_button(self):
-        self._click_an_element(self._checkout_button)
+        self.click_an_element(self._checkout_button)
 
     def get_cart_item_names(self):
         all_cart_items = self._cart_item.all()

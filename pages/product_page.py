@@ -26,14 +26,19 @@ class ProductPage(BasePage):
         self._price_tag = page.locator(self.Locators.PRICE_TAG)
         self._cart_items_counter = page.locator(self.Locators.CART_ITEMS_COUNTER)
 
-    def get_names_for_items_list(self, items):
-        return self._extract_text_from_elements(items, self._item_name)
+    @property
+    def item_name(self):
+        return self._item_name
+
+    @property
+    def item_description(self):
+        return self._item_description
 
     def click_cart_icon(self):
-        self._click_an_element(self._cart_icon)
+        self.click_an_element(self._cart_icon)
 
     def pick_random_n_products(self, number_of_products_to_add):
-        self._wait_for_element_to_be_visible(self._inventory_items.first)
+        self.wait_for_element_to_be_visible(self._inventory_items.first)
         all_items_in_list = self._inventory_items.all()
         number_of_products_in_list = len(all_items_in_list)
 
@@ -50,14 +55,14 @@ class ProductPage(BasePage):
             item.locator(self._add_to_cart_button).click()
 
     def get_cart_counter(self):
-        self._wait_for_element_to_be_visible(self._inventory_items.first)
+        self.wait_for_element_to_be_visible(self._inventory_items.first)
         return self._cart_items_counter
 
-    def get_item_name(self, item):
-        return self._extract_text_from_element(self._item_name)
+    def extract_item_name(self, item):
+        return self.extract_text_from_element(self._item_name)
 
-    def get_item_description(self, item):
-        return self._extract_text_from_element(self._item_description)
+    def extract_item_description(self, item):
+        return self.extract_text_from_element(self._item_description)
 
     def get_items_price_list(self):
         all_items_prices_list = self._price_tag.all_inner_texts()
