@@ -67,8 +67,10 @@ def checkout_page(page: Page):
 
 @pytest.fixture
 def log_in_with_valid_credentials(user_credentials, authentication_page):
-    user, password = user_credentials["valid"]
-    authentication_page.login(user, password)
+    def _login():
+        user, password = user_credentials["valid"]
+        authentication_page.login(user, password)
+    return _login
 
 
 @pytest.fixture
