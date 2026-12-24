@@ -6,7 +6,6 @@ from pages.product_page import ProductPage
 
 from util.constants import CheckoutFormInfo
 
-
 import re
 from pathlib import Path
 import allure
@@ -64,6 +63,12 @@ def cart_page(page: Page):
 @pytest.fixture
 def checkout_page(page: Page):
     return CheckoutPage(page)
+
+
+@pytest.fixture
+def log_in_with_valid_credentials(user_credentials, authentication_page):
+    user, password = user_credentials["valid"]
+    authentication_page.login(user, password)
 
 
 @pytest.fixture
