@@ -28,3 +28,27 @@ class CheckoutFormErrorMessages:
     ERROR_FIRST_NAME_REQUIRED = "Error: First Name is required"
     ERROR_LAST_NAME_REQUIRED = "Error: Last Name is required"
     ERROR_POSTAL_CODE_REQUIRED = "Error: Postal Code is required"
+
+
+class Urls:
+    CART_URL = "https://www.saucedemo.com/cart.html"
+
+
+class AssertionErrors:
+    class AuthenticationPage:
+        PRODUCTS_TITLE_HAS_OTHER_TEXT = \
+            "Products title in landing page has a different text from expected, please check"
+        ERROR_MESSAGE_IS_NOT_CORRECT = \
+            "Error message displayed is not correct, please check. It was: "
+
+    class CartPage:
+        ITEMS_IN_CART_ARE_NOT_THE_SAME_IN_PRODUCT_LIST = \
+            "Items inside the cart aren't the same ones added from product list, please check"
+
+    class CheckoutPage:
+        ITEM_NAME_IN_CHECKOUT_IS_NOT_THE_SAME_IN_PRODUCT_LIST = \
+            "Item name inside the checkout is not the same one for the product in list"
+        ITEM_DESCRIPTION_IN_CHECKOUT_IS_NOT_THE_SAME_IN_PRODUCT_LIST = \
+            "Item description inside the checkout is not the same one for the product in list"
+        CONFIRMATION_TITLE_IS_NOT_CORRECT = "Confirmation title is not correct, please check"
+        CONFIRMATION_TEXT_IS_NOT_CORRECT = "Confirmation text is not correct, please check"
