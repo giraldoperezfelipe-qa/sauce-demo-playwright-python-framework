@@ -1,5 +1,4 @@
 import pytest
-from util import constants
 from assertions.assertions import Assertions
 from util.constants import AssertionErrors, AuthenticationErrorMessages
 
@@ -40,7 +39,7 @@ class TestAuthenticationPage:
         # THEN: The user must see the proper error message from the failed login
         get_error_message_text = authentication_page.extract_text_from_element(authentication_page.error_message)
         assert get_error_message_text == expected_error, \
-            constants.ERROR_MESSAGE_IS_NOT_CORRECT + get_error_message_text
+            AssertionErrors.GeneralErrorMessages.ERROR_MESSAGE_IS_NOT_CORRECT + get_error_message_text
 
     def test_attempt_to_go_to_inventory_without_login_in(self, authentication_page):
         # GIVEN: The user is not logged in
@@ -52,7 +51,7 @@ class TestAuthenticationPage:
             authentication_page.extract_text_from_element(authentication_page.error_message)
         assert (get_error_message_text ==
                 AuthenticationErrorMessages.ERROR_ACCESSING_INVENTORY_NOT_LOGGED_IN), \
-            constants.ERROR_MESSAGE_IS_NOT_CORRECT + get_error_message_text
+            AssertionErrors.GeneralErrorMessages.ERROR_MESSAGE_IS_NOT_CORRECT + get_error_message_text
 
     def test_logout(self,
                     authentication_page,
@@ -66,6 +65,6 @@ class TestAuthenticationPage:
 
         # THEN: The user must be in the login page again
         Assertions.expect_item_to_be_visible(authentication_page.username_input,
-                                             "Username input " + constants._IS_NOT_VISIBLE)
+                                             "Username input " + AssertionErrors.GeneralErrorMessages.IS_NOT_VISIBLE)
         Assertions.expect_item_to_be_visible(authentication_page.password_input,
-                                             "Password input " + constants._IS_NOT_VISIBLE)
+                                             "Password input " + AssertionErrors.GeneralErrorMessages.IS_NOT_VISIBLE)

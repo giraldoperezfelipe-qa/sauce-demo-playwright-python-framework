@@ -1,6 +1,5 @@
 import pytest
 
-from util import constants
 from assertions.assertions import Assertions
 from helper.helpers import add_product_to_cart_and_retrieve_its_info
 from util.constants import (
@@ -53,11 +52,11 @@ class TestCheckoutPage:
 
         # THEN: A confirmation view is displayed for the user
         Assertions.expect_item_to_be_visible(checkout_page.checkout_check_icon,
-                                             "Checkout check icon " + constants._IS_NOT_VISIBLE)
+                                             "Checkout check icon " + AssertionErrors.GeneralErrorMessages.IS_NOT_VISIBLE)
         Assertions.expect_item_to_be_visible(checkout_page.confirmation_text,
-                                             "Confirmation text " + constants._IS_NOT_VISIBLE)
+                                             "Confirmation text " + AssertionErrors.GeneralErrorMessages.IS_NOT_VISIBLE)
         Assertions.expect_item_to_be_visible(checkout_page.confirmation_title,
-                                             "Confirmation title " + constants._IS_NOT_VISIBLE)
+                                             "Confirmation title " + AssertionErrors.GeneralErrorMessages.IS_NOT_VISIBLE)
 
         confirmation_title = checkout_page.extract_text_from_element(checkout_page.confirmation_title)
         confirmation_text = checkout_page.extract_text_from_element(checkout_page.confirmation_text)

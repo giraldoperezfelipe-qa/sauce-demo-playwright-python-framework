@@ -1,5 +1,3 @@
-from playwright.sync_api import expect
-
 from util.constants import ProductFilterOptions
 from util.constants import AssertionErrors
 from assertions.assertions import Assertions
@@ -74,10 +72,9 @@ class TestProductPage:
         # THEN: The shopping cart must be empty
         Assertions.expect_item_to_be_visible(product_page.cart_icon,
                                              AssertionErrors.ProductPage.CART_ICON_MUST_BE_VISIBLE)
-        expect(
-            product_page.cart_items_counter,
-            AssertionErrors.ProductPage.CART_MUST_BE_EMPTY_FOR_ANOTHER_ACCOUNT
-        ).not_to_be_visible()
+
+        Assertions.expect_item_to_not_be_visible(product_page.cart_items_counter,
+                                                 AssertionErrors.ProductPage.CART_MUST_BE_EMPTY_FOR_ANOTHER_ACCOUNT)
 
     def test_a_to_z_product_filter(self,
                                    authentication_page,
