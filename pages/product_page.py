@@ -34,11 +34,22 @@ class ProductPage(BasePage):
     def item_description(self):
         return self._item_description
 
+    @property
+    def cart_items_counter(self):
+        return self._cart_items_counter
+
+    @property
+    def cart_icon(self):
+        return self._cart_icon
+
+    def wait_for_first_inventory_item_to_be_visible(self):
+        self.wait_for_element_to_be_visible(self._inventory_items.first)
+
     def click_cart_icon(self):
         self.click_an_element(self._cart_icon)
 
     def pick_random_n_products(self, number_of_products_to_add):
-        self.wait_for_element_to_be_visible(self._inventory_items.first)
+        self.wait_for_first_inventory_item_to_be_visible()
         all_items_in_list = self._inventory_items.all()
         number_of_products_in_list = len(all_items_in_list)
 
@@ -53,10 +64,6 @@ class ProductPage(BasePage):
     def add_items_to_cart(self, items_to_add):
         for item in items_to_add:
             item.locator(self._add_to_cart_button).click()
-
-    def get_cart_counter(self):
-        self.wait_for_element_to_be_visible(self._inventory_items.first)
-        return self._cart_items_counter
 
     def extract_item_name(self, item):
         return self.extract_text_from_element(self._item_name)

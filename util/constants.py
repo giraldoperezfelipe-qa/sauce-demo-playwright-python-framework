@@ -1,6 +1,6 @@
 _IS_NOT_VISIBLE = "is not visible, please check."
 ERROR_MESSAGE_IS_NOT_CORRECT = \
-            "Error message displayed is not correct, please check. It was: "
+    "Error message displayed is not correct, please check. It was: "
 
 
 class ProductFilterOptions:
@@ -55,3 +55,10 @@ class AssertionErrors:
             "Item description inside the checkout is not the same one for the product in list"
         CONFIRMATION_TITLE_IS_NOT_CORRECT = "Confirmation title is not correct, please check"
         CONFIRMATION_TEXT_IS_NOT_CORRECT = "Confirmation text is not correct, please check"
+
+    class ProductPage:
+        CART_COUNTER_DOES_NOT_MATCH_PRODUCTS_ADDED = \
+            "Cart counter doesn't match with the number of products added, please check."
+        CART_MUST_BE_EMPTY_FOR_ANOTHER_ACCOUNT = \
+            "The cart should be empty, this account never added any product to the cart."
+        CART_ICON_MUST_BE_VISIBLE = "Cart icon must be visible, please check."

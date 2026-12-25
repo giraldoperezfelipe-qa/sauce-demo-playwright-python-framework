@@ -25,7 +25,7 @@ class TestCartPage:
         log_in_with_valid_credentials()
 
         # WHEN: The user adds some elements from the list to the cart
-        product_list = add_n_products_to_cart_and_retrieve_them(product_page, products_to_add)
+        product_list = add_n_products_to_cart_and_retrieve_them(product_page, products_to_add, True)
         item_names_added_to_cart = extract_text_from_elements(product_list, product_page.item_name)
 
         # AND: The user checks the current cart
@@ -49,7 +49,7 @@ class TestCartPage:
         log_in_with_valid_credentials()
 
         # AND: The user adds some elements from the list to the cart
-        add_n_products_to_cart_and_retrieve_them(product_page, 2)
+        add_n_products_to_cart_and_retrieve_them(product_page, 2, False)
 
         # AND: The user checks the current cart
         item_names_in_cart = self._check_current_car_and_retrieve_item_names(product_page,
