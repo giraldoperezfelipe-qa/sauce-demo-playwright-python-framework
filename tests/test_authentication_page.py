@@ -1,9 +1,7 @@
-import pytest, re
-from playwright.sync_api import expect
-
-from util.constants import AuthenticationErrorMessages
-from util.constants import AssertionErrors
+import pytest
+from util import constants
 from assertions.assertions import Assertions
+from util.constants import AssertionErrors, AuthenticationErrorMessages
 
 
 class TestAuthenticationPage:
@@ -16,9 +14,10 @@ class TestAuthenticationPage:
 
         # WHEN: The user enters valid credentials
         # THEN: The user must see the products dashboard
-        Assertions.expect_item_to_have_text(authentication_page.title,
-                                            "Products",
-                                            AssertionErrors.AuthenticationPage.PRODUCTS_TITLE_HAS_OTHER_TEXT)
+        title_text = authentication_page.extract_text_from_element(authentication_page.title)
+
+        assert title_text == "Products", \
+            AssertionErrors.AuthenticationPage.PRODUCTS_TITLE_HAS_OTHER_TEXT
 
     @pytest.mark.parametrize("user_type, expected_error", [
         ("invalid", AuthenticationErrorMessages.ERROR_INVALID_CREDENTIALS),
@@ -38,31 +37,22 @@ class TestAuthenticationPage:
         # WHEN: The user enters invalid credentials
         authentication_page.login(user, password)
 
-        get_error_message_text = (authentication_page.extract_text_from_element(authentication_page.error_message))
-
         # THEN: The user must see the proper error message from the failed login
-        Assertions.expect_item_to_have_text(authentication_page.error_message,
-                                            re.compile(f"^{expected_error}$", re.IGNORECASE),
-                                            AssertionErrors.AuthenticationPage.ERROR_MESSAGE_IS_NOT_CORRECT
-                                            + get_error_message_text
-                                            )
+        get_error_message_text = authentication_page.extract_text_from_element(authentication_page.error_message)
+        assert get_error_message_text == expected_error, \
+            constants.ERROR_MESSAGE_IS_NOT_CORRECT + get_error_message_text
 
     def test_attempt_to_go_to_inventory_without_login_in(self, authentication_page):
         # GIVEN: The user is not logged in
         # WHEN: The user attempts to go to inventory page
         authentication_page.navigate_to_product_page()
 
-        get_error_message_text = (authentication_page.extract_text_from_element(authentication_page.error_message))
-
         # THEN: The user must see the proper error message indicating that the login failed
-        Assertions.expect_item_to_have_text(authentication_page.error_message,
-                                            re.compile(
-                                                f"^{AuthenticationErrorMessages.ERROR_ACCESSING_INVENTORY_NOT_LOGGED_IN}$",
-                                                re.IGNORECASE
-                                            ),
-                                            AssertionErrors.AuthenticationPage.ERROR_MESSAGE_IS_NOT_CORRECT
-                                            + get_error_message_text
-                                            )
+        get_error_message_text = \
+            authentication_page.extract_text_from_element(authentication_page.error_message)
+        assert (get_error_message_text ==
+                AuthenticationErrorMessages.ERROR_ACCESSING_INVENTORY_NOT_LOGGED_IN), \
+            constants.ERROR_MESSAGE_IS_NOT_CORRECT + get_error_message_text
 
     def test_logout(self,
                     authentication_page,
@@ -75,5 +65,7 @@ class TestAuthenticationPage:
         authentication_page.logout()
 
         # THEN: The user must be in the login page again
-        expect(authentication_page.username_input).to_be_visible()
-        expect(authentication_page.password_input).to_be_visible()
+        Assertions.expect_item_to_be_visible(authentication_page.username_input,
+                                             "Username input " + constants._IS_NOT_VISIBLE)
+        Assertions.expect_item_to_be_visible(authentication_page.password_input,
+                                             "Password input " + constants._IS_NOT_VISIBLE)

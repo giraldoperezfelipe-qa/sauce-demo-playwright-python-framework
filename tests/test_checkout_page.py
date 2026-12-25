@@ -1,11 +1,14 @@
-import re
-
 import pytest
-from playwright.sync_api import expect
 
+from util import constants
+from assertions.assertions import Assertions
 from helper.helpers import add_product_to_cart_and_retrieve_its_info
-
-from util.constants import *
+from util.constants import (
+    AssertionErrors,
+    CheckoutFormInfo,
+    CheckoutMessages,
+    CheckoutFormErrorMessages
+)
 
 
 class TestCheckoutPage:
@@ -49,14 +52,20 @@ class TestCheckoutPage:
         checkout_page.click_an_element(checkout_page.finish_button)
 
         # THEN: A confirmation view is displayed for the user
-        expect(checkout_page.checkout_check_icon).to_be_visible()
-        expect(checkout_page.confirmation_text).to_be_visible()
-        expect(checkout_page.confirmation_title).to_be_visible()
+        Assertions.expect_item_to_be_visible(checkout_page.checkout_check_icon,
+                                             "Checkout check icon " + constants._IS_NOT_VISIBLE)
+        Assertions.expect_item_to_be_visible(checkout_page.confirmation_text,
+                                             "Confirmation text " + constants._IS_NOT_VISIBLE)
+        Assertions.expect_item_to_be_visible(checkout_page.confirmation_title,
+                                             "Confirmation title " + constants._IS_NOT_VISIBLE)
 
-        assert checkout_page.extract_text_from_element(checkout_page.confirmation_title) == CheckoutMessages.CHECKOUT_TITLE, \
+        confirmation_title = checkout_page.extract_text_from_element(checkout_page.confirmation_title)
+        confirmation_text = checkout_page.extract_text_from_element(checkout_page.confirmation_text)
+
+        assert confirmation_title == CheckoutMessages.CHECKOUT_TITLE, \
             AssertionErrors.CheckoutPage.CONFIRMATION_TITLE_IS_NOT_CORRECT
 
-        assert checkout_page.extract_text_from_element(checkout_page.confirmation_text) == CheckoutMessages.CHECKOUT_TEXT, \
+        assert confirmation_text == CheckoutMessages.CHECKOUT_TEXT, \
             AssertionErrors.CheckoutPage.CONFIRMATION_TEXT_IS_NOT_CORRECT
 
     @pytest.mark.parametrize("checkout_form_fill_out_type, expected_error", [
@@ -81,9 +90,7 @@ class TestCheckoutPage:
         log_in_with_valid_credentials()
 
         # AND: The user adds an element from the list to the cart
-        add_product_to_cart_and_retrieve_its_info(product_page,
-                                                  "1",
-                                                  False)
+        add_product_to_cart_and_retrieve_its_info(product_page, "1", False)
         product_page.click_cart_icon()
 
         # WHEN: The user sends the checkout form
@@ -92,4 +99,7 @@ class TestCheckoutPage:
         checkout_page.click_continue_button()
 
         # THEN: The user must see the proper error message indicating the missing checkout form fields
-        expect(checkout_page.error_message).to_have_text(re.compile(f"^{expected_error}$", re.IGNORECASE))
+        get_error_message_text = checkout_page.extract_text_from_element(checkout_page.error_message)
+
+        assert get_error_message_text == expected_error, \
+            AssertionErrors.AuthenticationPage.PRODUCTS_TITLE_HAS_OTHER_TEXT

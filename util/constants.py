@@ -1,3 +1,8 @@
+_IS_NOT_VISIBLE = "is not visible, please check."
+ERROR_MESSAGE_IS_NOT_CORRECT = \
+            "Error message displayed is not correct, please check. It was: "
+
+
 class ProductFilterOptions:
     PRICE_LOW_TO_HIGH = "lohi"
     PRICE_HIGH_TO_LOW = "hilo"
@@ -38,8 +43,6 @@ class AssertionErrors:
     class AuthenticationPage:
         PRODUCTS_TITLE_HAS_OTHER_TEXT = \
             "Products title in landing page has a different text from expected, please check"
-        ERROR_MESSAGE_IS_NOT_CORRECT = \
-            "Error message displayed is not correct, please check. It was: "
 
     class CartPage:
         ITEMS_IN_CART_ARE_NOT_THE_SAME_IN_PRODUCT_LIST = \

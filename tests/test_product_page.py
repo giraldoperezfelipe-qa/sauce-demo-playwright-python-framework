@@ -1,8 +1,10 @@
 from playwright.sync_api import expect
 
-from helper.helpers import add_n_products_to_cart_and_retrieve_them
 from util.constants import ProductFilterOptions
-from helper.helpers import add_product_to_cart_and_retrieve_its_info
+from helper.helpers import (
+    add_product_to_cart_and_retrieve_its_info,
+    add_n_products_to_cart_and_retrieve_them
+)
 
 
 class TestProductPage:
@@ -91,7 +93,9 @@ class TestProductPage:
 
         # THEN: The items must be sorted by name from A to Z
         product_names_list = product_page.get_product_names_list()
-        assert product_names_list == sorted(product_names_list), f"List is not sorted A to Z: {product_names_list}"
+
+        assert product_names_list == sorted(product_names_list), \
+            f"List is not sorted A to Z: {product_names_list}"
 
     def test_z_to_a_product_filter(self,
                                    authentication_page,
@@ -106,8 +110,9 @@ class TestProductPage:
 
         # THEN: The items must be sorted by name from Z to A
         product_names_list = product_page.get_product_names_list()
-        assert product_names_list == sorted(product_names_list,
-                                            reverse=True), f"List is not sorted Z to A: {product_names_list}"
+
+        assert product_names_list == sorted(product_names_list, reverse=True), \
+            f"List is not sorted Z to A: {product_names_list}"
 
     def test_low_to_high_price_product_filter(self,
                                               authentication_page,
@@ -128,7 +133,8 @@ class TestProductPage:
             next_price = items_prices_list_clean[price + 1]
 
             # Assert that current price is less than, or equal, to the next price in the list
-            assert current_price <= next_price, f"Sort filter failed! {current_price} is greater than {next_price}"
+            assert current_price <= next_price, \
+                f"Sort filter failed! {current_price} is greater than {next_price}"
 
     def test_high_to_low_price_product_filter(self,
                                               authentication_page,
@@ -149,4 +155,5 @@ class TestProductPage:
             next_price = items_prices_list_clean[price + 1]
 
             # Assert that current price is less than, or equal, to the next price in the list
-            assert current_price >= next_price, f"Sort filter failed! {current_price} is greater than {next_price}"
+            assert current_price >= next_price, \
+                f"Sort filter failed! {current_price} is greater than {next_price}"
