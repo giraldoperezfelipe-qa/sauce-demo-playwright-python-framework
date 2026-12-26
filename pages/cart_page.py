@@ -41,17 +41,26 @@ class CartPage(BasePage):
     def click_checkout_button(self):
         self.click_an_element(self._checkout_button)
 
-    def get_cart_item_names(self):
-        all_cart_items = self._cart_item.all()
-        all_inner_texts = []
+    def get_all_cart_items(self):
+        return self._cart_item.all()
 
-        for index in range(len(all_cart_items)):
-            inner_text = all_cart_items[index].locator(self._item_name).inner_text()
-            all_inner_texts.append(inner_text)
+    def get_each_item_info_from_list(self, item_list):
+        items_info = []
 
-        return all_inner_texts
+        for index in range(len(item_list)):
+            item = item_list[index]
+            item_name_text = item.locator(self.Locators.ITEM_NAME).inner_text().strip()
+            item_description_text = item.locator(self.Locators.ITEM_DESCRIPTION).inner_text().strip()
+            items_info.append((item_name_text, item_description_text))
 
-    def remove_items_by_name(self, target_names):
-        for name in target_names:
-            matching_item = self._cart_item.filter(has_text=name)
+        # Sort by the first value (title), using lowercase to compare
+        return sorted(items_info, key=lambda pair: pair[0].casefold())
+
+    def remove_items_by_item_info(self, items_info):
+        for (name, description) in items_info:
+            matching_item = (
+                self._cart_item
+                .filter(has=self.page.locator(self.Locators.ITEM_NAME, has_text=name))
+                .filter(has=self.page.locator(self.Locators.ITEM_DESCRIPTION, has_text=description))
+            )
             matching_item.locator(self._remove_item_button).click()

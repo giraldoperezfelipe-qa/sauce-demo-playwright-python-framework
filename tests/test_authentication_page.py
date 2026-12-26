@@ -6,7 +6,6 @@ from util.constants import AssertionErrors, AuthenticationErrorMessages
 class TestAuthenticationPage:
     def test_login_success_with_valid_credentials(self,
                                                   authentication_page,
-                                                  user_credentials,
                                                   log_in_with_valid_credentials):
         # GIVEN: The user is on the login page
         log_in_with_valid_credentials()
@@ -55,7 +54,6 @@ class TestAuthenticationPage:
 
     def test_logout(self,
                     authentication_page,
-                    user_credentials,
                     log_in_with_valid_credentials):
         # GIVEN: The user is logged in the product page
         log_in_with_valid_credentials()

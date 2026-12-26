@@ -1,7 +1,7 @@
 import pytest
 
 from assertions.assertions import Assertions
-from helper.helpers import add_product_to_cart_and_retrieve_its_info
+from helper.helpers import login_and_add_n_products_to_cart
 from util.constants import (
     AssertionErrors,
     CheckoutFormInfo,
@@ -12,17 +12,13 @@ from util.constants import (
 
 class TestCheckoutPage:
     def test_send_checkout_form(self,
-                                authentication_page,
-                                user_credentials,
                                 product_page,
                                 cart_page,
                                 checkout_page,
                                 log_in_with_valid_credentials):
         # GIVEN: The user is logged in the product page
-        log_in_with_valid_credentials()
-
-        # AND: The user adds an element from the list to the cart
-        add_n_products_to_cart_and_retrieve_them(product_page, 2)
+        # AND: The user adds elements from the list to the cart
+        login_and_add_n_products_to_cart(2, product_page, log_in_with_valid_credentials)
 
         item_name_in_product_list, item_description_in_product_list = \
             (add_product_to_cart_and_retrieve_its_info(product_page,
@@ -74,8 +70,6 @@ class TestCheckoutPage:
         ("name_and_lastname", CheckoutFormErrorMessages.ERROR_POSTAL_CODE_REQUIRED)
     ])
     def test_checkout_form_errors(self,
-                                  authentication_page,
-                                  user_credentials,
                                   checkout_form_states,
                                   product_page,
                                   cart_page,

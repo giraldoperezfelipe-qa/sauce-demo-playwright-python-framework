@@ -1,5 +1,11 @@
-from playwright.sync_api import expect
 from util.constants import AssertionErrors
+
+
+def login_and_add_n_products_to_cart(number_of_products,
+                                     product_page,
+                                     log_in_with_valid_credentials):
+    log_in_with_valid_credentials()
+    add_n_products_to_cart_and_retrieve_them(product_page, number_of_products, False)
 
 
 def add_n_products_to_cart_and_retrieve_them(product_page,
@@ -23,22 +29,3 @@ def extract_text_from_elements(elements, item_selector):
         element.locator(item_selector).inner_text().strip()
         for element in elements
     ]
-
-
-def add_product_to_cart_and_retrieve_its_info \
-                (product_page, products_amount, retrieve_its_info):
-    random_item = product_page.pick_random_n_products()
-    item_info = None
-
-    # Get the item info, only if retrieve_its_info = true
-    if retrieve_its_info:
-        item_info = (product_page.extract_item_name(random_item), product_page.extract_item_description(random_item))
-
-    product_page.add_to_cart_an_item(random_item)
-    expect(product_page.get_cart_counter()).to_have_text(products_amount)
-
-    # Return the item info, only if retrieve_its_info = true
-    if retrieve_its_info:
-        return item_info
-    else:
-        return None

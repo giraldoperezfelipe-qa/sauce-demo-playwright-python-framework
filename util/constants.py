@@ -66,3 +66,5 @@ class AssertionErrors:
         CART_MUST_BE_EMPTY_FOR_ANOTHER_ACCOUNT = \
             "The cart should be empty, this account never added any product to the cart."
         CART_ICON_MUST_BE_VISIBLE = "Cart icon must be visible, please check."
+        ALPHABETICALLY_NOT_SORTED = "List is not sorted {relation}: {output_list}"
+        NOT_SORTED_BY_PRICE="Sort filter failed! Is not sorted as Price({relation})"

@@ -65,12 +65,6 @@ class ProductPage(BasePage):
         for item in items_to_add:
             item.locator(self._add_to_cart_button).click()
 
-    def extract_item_name(self, item):
-        return self.extract_text_from_element(self._item_name)
-
-    def extract_item_description(self, item):
-        return self.extract_text_from_element(self._item_description)
-
     def get_items_price_list(self):
         all_items_prices_list = self._price_tag.all_inner_texts()
         return [float(price.replace('$', '')) for price in all_items_prices_list]
