@@ -16,3 +16,4 @@ allure-results/
 test-results/
 results/
 .pytest_cache/
+artifacts/
