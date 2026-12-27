@@ -1,4 +1,5 @@
-from util.constants import AssertionErrors
+from playwright.sync_api import expect
+from util.constants import AssertionErrors, Urls
 
 
 def login_and_add_n_products_to_cart(number_of_products,
@@ -6,6 +7,13 @@ def login_and_add_n_products_to_cart(number_of_products,
                                      log_in_with_valid_credentials):
     log_in_with_valid_credentials()
     add_n_products_to_cart_and_retrieve_them(product_page, number_of_products, False)
+
+
+def extract_text_from_elements(elements, item_selector):
+    return [
+        element.locator(item_selector).inner_text().strip()
+        for element in elements
+    ]
 
 
 def add_n_products_to_cart_and_retrieve_them(product_page,
@@ -24,8 +32,11 @@ def add_n_products_to_cart_and_retrieve_them(product_page,
     return None
 
 
-def extract_text_from_elements(elements, item_selector):
-    return [
-        element.locator(item_selector).inner_text().strip()
-        for element in elements
-    ]
+def check_items_in_cart_match_as_expected(cart_page,
+                                          products_to_add):
+    expect(cart_page.page,
+           AssertionErrors.CartPage.CART_PAGE_URL_DOES_NOT_MATCH
+           ).to_have_url(Urls.CART_URL)
+    expect(cart_page.inventory_item,
+           AssertionErrors.CartPage.NUMBER_OF_PRODUCTS_IN_CART_DOES_NOT_MATCH
+           ).to_have_count(products_to_add)
