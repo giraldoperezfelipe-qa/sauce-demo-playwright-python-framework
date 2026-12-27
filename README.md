@@ -1,6 +1,7 @@
 # Sauce demo playwright python framework
 
 This is a small, end-to-end automation testing demo built using Python and Playwright, targeting the demo e-commerce store SauceDemo.
+
 Note: A falling scenario exists in purpose. This scenario is indeed a bug!
 <img width="1816" height="340" alt="image" src="https://github.com/user-attachments/assets/3e54ee20-1d67-4024-a27a-670c2fa73a4f" />
 <img width="1917" height="877" alt="image" src="https://github.com/user-attachments/assets/745c245f-d0fe-4fb0-98be-fbbcac9fa739" />
