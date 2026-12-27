@@ -1,7 +1,10 @@
 import pytest
 
 from assertions.assertions import Assertions
-from helper.helpers import login_and_add_n_products_to_cart
+from helper.helpers import (
+    login_and_add_n_products_to_cart,
+    check_items_in_cart_match_as_expected
+)
 from util.constants import (
     AssertionErrors,
     CheckoutFormInfo,
@@ -11,39 +14,79 @@ from util.constants import (
 
 
 class TestCheckoutPage:
-    def test_send_checkout_form(self,
-                                product_page,
-                                cart_page,
-                                checkout_page,
-                                log_in_with_valid_credentials):
-        # GIVEN: The user is logged in the product page
-        # AND: The user adds elements from the list to the cart
-        login_and_add_n_products_to_cart(2, product_page, log_in_with_valid_credentials)
-
-        item_name_in_product_list, item_description_in_product_list = \
-            (add_product_to_cart_and_retrieve_its_info(product_page,
-                                                       "1",
-                                                       True)
-             )
+    @staticmethod
+    def _login_add_n_products_and_check_products_in_cart(product_page,
+                                                         cart_page,
+                                                         log_in_with_valid_credentials,
+                                                         products_to_add):
+        login_and_add_n_products_to_cart \
+            (products_to_add, product_page, log_in_with_valid_credentials)
 
         product_page.click_cart_icon()
+        check_items_in_cart_match_as_expected(cart_page,
+                                              products_to_add)
 
-        # WHEN: The user sends the checkout form
+    @staticmethod
+    def _go_to_checkout_form_fill_it_and_go_to_next_step(cart_page,
+                                                         checkout_page):
         cart_page.click_checkout_button()
         checkout_page.fill_checkout_form(CheckoutFormInfo.FIRST_NAME,
                                          CheckoutFormInfo.LAST_NAME,
                                          CheckoutFormInfo.ZIP_CODE)
         checkout_page.click_continue_button()
 
-        item_name_in_checkout = checkout_page.extract_text_from_element(checkout_page.product_name)
-        item_description_in_checkout = checkout_page.extract_text_from_element(checkout_page.product_description)
+    def test_products_in_checkout_list_match_the_ones_in_cart_list(self,
+                                                                   product_page,
+                                                                   cart_page,
+                                                                   checkout_page,
+                                                                   log_in_with_valid_credentials):
+        # GIVEN: The user is logged in, and adds elements from the list to the cart
+        self._login_add_n_products_and_check_products_in_cart(product_page,
+                                                              cart_page,
+                                                              log_in_with_valid_credentials,
+                                                              2)
 
-        assert item_name_in_product_list == item_name_in_checkout, \
-            AssertionErrors.CheckoutPage.ITEM_NAME_IN_CHECKOUT_IS_NOT_THE_SAME_IN_PRODUCT_LIST
+        cart_list = cart_page.get_all_cart_items()
+        items_info_cart_list = \
+            cart_page.get_each_item_info_from_list(cart_list,
+                                                   cart_page.Locators.ITEM_NAME,
+                                                   cart_page.Locators.ITEM_DESCRIPTION)
 
-        assert item_description_in_product_list == item_description_in_checkout, \
-            AssertionErrors.CheckoutPage.ITEM_DESCRIPTION_IN_CHECKOUT_IS_NOT_THE_SAME_IN_PRODUCT_LIST
+        # WHEN: The user sends the checkout form
+        self._go_to_checkout_form_fill_it_and_go_to_next_step(cart_page,
+                                                              checkout_page)
 
+        checkout_page.wait_for_element_to_be_visible(checkout_page.inventory_item.first)
+        checkout_list = checkout_page.get_all_checkout_items()
+        items_info_checkout_list = \
+            checkout_page.get_each_item_info_from_list(checkout_list,
+                                                       checkout_page.Locators.ITEM_NAME,
+                                                       checkout_page.Locators.ITEM_DESCRIPTION)
+
+        # THEN: The items in the checkout must be the same items in cart list
+        assert items_info_cart_list == items_info_checkout_list, (
+            f"{AssertionErrors.GeneralErrorMessages
+            .ITEMS_IN_CONTAINER_ARE_NOT_THE_SAME_IN_EXPECTED_LIST.format(
+                comparison="checkout",
+                expected="cart"
+            )}"
+            f"\nExpected: {items_info_cart_list!r}. \nGot: {items_info_checkout_list!r}"
+        )
+
+    def test_send_checkout_form_and_finish_process(self,
+                                                   product_page,
+                                                   cart_page,
+                                                   checkout_page,
+                                                   log_in_with_valid_credentials):
+        # GIVEN: The user is logged in, and adds elements from the list to the cart
+        self._login_add_n_products_and_check_products_in_cart(product_page,
+                                                              cart_page,
+                                                              log_in_with_valid_credentials,
+                                                              2)
+
+        # WHEN: The user sends the checkout form
+        self._go_to_checkout_form_fill_it_and_go_to_next_step(cart_page,
+                                                              checkout_page)
         checkout_page.click_an_element(checkout_page.finish_button)
 
         # THEN: A confirmation view is displayed for the user
@@ -79,12 +122,11 @@ class TestCheckoutPage:
                                   log_in_with_valid_credentials):
         first_name, last_name, postal_code = checkout_form_states[checkout_form_fill_out_type]
 
-        # GIVEN: The user is logged in the product page
-        log_in_with_valid_credentials()
-
-        # AND: The user adds an element from the list to the cart
-        add_product_to_cart_and_retrieve_its_info(product_page, "1", False)
-        product_page.click_cart_icon()
+        # GIVEN: The user is logged in, and adds elements from the list to the cart
+        self._login_add_n_products_and_check_products_in_cart(product_page,
+                                                              cart_page,
+                                                              log_in_with_valid_credentials,
+                                                              2)
 
         # WHEN: The user sends the checkout form
         cart_page.click_checkout_button()
@@ -95,4 +137,4 @@ class TestCheckoutPage:
         get_error_message_text = checkout_page.extract_text_from_element(checkout_page.error_message)
 
         assert get_error_message_text == expected_error, \
-            AssertionErrors.AuthenticationPage.PRODUCTS_TITLE_HAS_OTHER_TEXT
+            AssertionErrors.GeneralErrorMessages.ERROR_MESSAGE_IS_NOT_CORRECT

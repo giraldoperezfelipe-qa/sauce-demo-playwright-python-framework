@@ -40,6 +40,8 @@ class AssertionErrors:
         IS_NOT_VISIBLE = "is not visible, please check."
         ERROR_MESSAGE_IS_NOT_CORRECT = \
             "Error message displayed is not correct, please check. It was: "
+        ITEMS_IN_CONTAINER_ARE_NOT_THE_SAME_IN_EXPECTED_LIST = \
+            "Items inside the {comparison} aren't the same ones from {expected} list, please check."
 
     class AuthenticationPage:
         PRODUCTS_TITLE_HAS_OTHER_TEXT = \
@@ -49,8 +51,6 @@ class AssertionErrors:
         CART_PAGE_URL_DOES_NOT_MATCH = "Cart page URL doesn't match, please check."
         NUMBER_OF_PRODUCTS_IN_CART_DOES_NOT_MATCH = \
             "Number of products in cart doesn't match with expected products added, please check."
-        ITEMS_IN_CART_ARE_NOT_THE_SAME_IN_PRODUCT_LIST = \
-            "Items inside the cart aren't the same ones added from product list, please check."
 
     class CheckoutPage:
         ITEM_NAME_IN_CHECKOUT_IS_NOT_THE_SAME_IN_PRODUCT_LIST = \
@@ -67,4 +67,4 @@ class AssertionErrors:
             "The cart should be empty, this account never added any product to the cart."
         CART_ICON_MUST_BE_VISIBLE = "Cart icon must be visible, please check."
         ALPHABETICALLY_NOT_SORTED = "List is not sorted {relation}: {output_list}"
-        NOT_SORTED_BY_PRICE="Sort filter failed! Is not sorted as Price({relation})"
+        NOT_SORTED_BY_PRICE = "Sort filter failed! Is not sorted as Price({relation})"

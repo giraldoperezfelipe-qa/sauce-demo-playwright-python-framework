@@ -6,7 +6,7 @@ from playwright.sync_api import Page
 
 class ProductPage(BasePage):
     class Locators:
-        INVENTORY_ITEMS = ".inventory_item"
+        INVENTORY_ITEM = ".inventory_item"
         ITEM_NAME = ".inventory_item_name"
         ITEM_DESCRIPTION = ".inventory_item_desc"
         CART_ICON = ".shopping_cart_link"
@@ -17,7 +17,7 @@ class ProductPage(BasePage):
 
     def __init__(self, page: Page):
         super().__init__(page)
-        self._inventory_items = page.locator(self.Locators.INVENTORY_ITEMS)
+        self._inventory_item = page.locator(self.Locators.INVENTORY_ITEM)
         self._item_name = page.locator(self.Locators.ITEM_NAME)
         self._item_description = page.locator(self.Locators.ITEM_DESCRIPTION)
         self._cart_icon = page.locator(self.Locators.CART_ICON)
@@ -43,14 +43,14 @@ class ProductPage(BasePage):
         return self._cart_icon
 
     def wait_for_first_inventory_item_to_be_visible(self):
-        self.wait_for_element_to_be_visible(self._inventory_items.first)
+        self.wait_for_element_to_be_visible(self._inventory_item.first)
 
     def click_cart_icon(self):
         self.click_an_element(self._cart_icon)
 
     def pick_random_n_products(self, number_of_products_to_add):
         self.wait_for_first_inventory_item_to_be_visible()
-        all_items_in_list = self._inventory_items.all()
+        all_items_in_list = self._inventory_item.all()
         number_of_products_in_list = len(all_items_in_list)
 
         if number_of_products_to_add <= 0:
